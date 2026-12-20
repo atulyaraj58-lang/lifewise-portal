@@ -1,0 +1,12 @@
+# Never commit local databases, secrets, or Python cache files
+data/
+*.db
+*.db-wal
+*.db-shm
+.secret
+.env
+__pycache__/
+*.pyc
+.DS_Store
+subapps/*/data/
+subapps/*/__pycache__/

@@ -1,0 +1,82 @@
+/* LIFEWISE INDIA — Design Tokens
+ * Editorial minimalism inspired by Apple, Notion, Linear, and serious print journalism.
+ */
+
+:root {
+  /* Light Mode (Default) */
+  --bg-primary: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-secondary: #f2f1ec;
+  --bg-hover: #eae8e1;
+
+  --border: #e5e3dc;
+  --border-strong: #d4d1c7;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  /* Muted Forest Green Primary Accent */
+  --accent: #1f4e3d;
+  --accent-hover: #173b2e;
+  --accent-on: #ffffff;
+  --accent-soft: #ebf2ee;
+  --accent-text: #1f4e3d;
+
+  /* Sophisticated Dark Blue Secondary Accent (Citations / Verified Metadata) */
+  --navy: #1e3a5f;
+  --navy-soft: #edf2f8;
+
+  --danger: #9f2b2b;
+  --danger-soft: #fbf0f0;
+  --warn: #855a18;
+  --warn-soft: #faf5ea;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Charter", "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.07);
+
+  --sidebar-width: 244px;
+  --content-max: 1080px;
+  --reading-max: 68ch;
+
+  --transition-fast: 140ms ease;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121312;
+  --bg-surface: #191b19;
+  --bg-secondary: #212421;
+  --bg-hover: #2a2e2a;
+
+  --border: #2c302c;
+  --border-strong: #3c413c;
+
+  --text-primary: #ecebe6;
+  --text-secondary: #a8a7a0;
+  --text-muted: #7f8078;
+
+  --accent: #4e9f7f;
+  --accent-hover: #5eb190;
+  --accent-on: #0d1512;
+  --accent-soft: rgba(78, 159, 127, 0.14);
+  --accent-text: #7cc7a9;
+
+  --navy: #8bb0dc;
+  --navy-soft: rgba(139, 176, 220, 0.12);
+
+  --danger: #e07a7a;
+  --danger-soft: rgba(224, 122, 122, 0.12);
+  --warn: #d8a75c;
+  --warn-soft: rgba(216, 167, 92, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+}

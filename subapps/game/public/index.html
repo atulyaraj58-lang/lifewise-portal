@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LIFE — THE REAL WORLD | Play Life Before Living It</title>
+  <meta name="description" content="Open-world 3D Indian life simulation game — explore Naya Nagar, manage banking, careers, housing, travel, relationships, and business." />
+  <meta name="theme-color" content="#172026" />
+  <link rel="manifest" href="/game/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/game/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/game/icons/icon-192.png" />
+  <link rel="stylesheet" href="/game/css/game.css" />
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+  <div id="webgl-fallback" class="fallback-banner" hidden></div>
+
+  <!-- Neutral Minimalist Top HUD -->
+  <header class="hud-top">
+    <div class="hud-pill">
+      <div class="hud-title">LIFE — THE REAL WORLD</div>
+      <div class="hud-meta" id="hud-top-meta">Day 1 · 09:00 AM (Morning) · Clear · Naya Nagar</div>
+    </div>
+    <div class="hud-actions">
+      <div class="hud-pill hud-fin" id="hud-fin">Bank ₹18,500 · Cash ₹3,500 · CIBIL 725</div>
+      <button class="hud-btn" id="btn-customise" type="button">Citizen</button>
+      <button class="hud-btn" id="btn-save" type="button">Save</button>
+      <button class="hud-btn primary" id="btn-phone" type="button">Phone [M]</button>
+      <button class="hud-btn" id="btn-settings" type="button">Settings</button>
+      <a class="hud-btn" href="/" style="text-decoration:none;">Portal</a>
+    </div>
+  </header>
+
+  <!-- Minimalist Bottom Vitals & Controls Bar -->
+  <div class="hud-bottom">
+    <div class="hud-pill hud-bars" id="hud-bars">
+      <span>Energy 88%</span><span>Food 82%</span><span>Hydration 80%</span><span>Stress 16%</span>
+    </div>
+    <div class="hud-controls-hint">WASD Move · Shift Sprint · Drag Camera · E Interact · M Phone</div>
+  </div>
+
+  <!-- Contextual World Prompt -->
+  <div class="interact-prompt" id="interact-prompt"></div>
+
+  <!-- Mobile Touch Controls -->
+  <div class="touch-controls">
+    <div class="touch-pad" id="touch-pad" aria-label="Movement joystick">MOVE</div>
+    <button class="hud-btn primary touch-interact" id="btn-interact-touch" type="button">Interact [E]</button>
+  </div>
+
+  <div id="toast-bar" class="toast-bar" aria-live="polite"></div>
+  <div id="phone-overlay"></div>
+  <div id="game-modal-root"></div>
+
+  <script type="module" src="/game/js/main.js"></script>
+</body>
+</html>

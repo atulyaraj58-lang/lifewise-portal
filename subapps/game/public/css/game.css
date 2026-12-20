@@ -1,0 +1,473 @@
+/* LIFE — THE REAL WORLD | Minimalist Neutral Game HUD & Smartphone Styles */
+
+:root {
+  --glass-bg: rgba(18, 22, 24, 0.78);
+  --glass-solid: #161b1d;
+  --glass-card: #1f2528;
+  --border: rgba(255, 255, 255, 0.13);
+  --text: #f1efe9;
+  --muted: #a4a8a5;
+  --accent: #4c9a7a;
+  --accent-hover: #5eb08e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #121517;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+#gl-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.fallback-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--glass-solid);
+  border: 1px solid var(--border);
+  padding: 20px 26px;
+  border-radius: 12px;
+  z-index: 90;
+}
+
+.hud-top {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.hud-top > * {
+  pointer-events: auto;
+}
+
+.hud-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 13px;
+}
+
+.hud-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hud-meta {
+  font-size: 12.5px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-fin {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hud-btn {
+  background: var(--glass-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.hud-btn:hover {
+  background: rgba(34, 42, 46, 0.92);
+}
+
+.hud-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1410;
+}
+
+.hud-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.hud-bars {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.hud-controls-hint {
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.interact-prompt {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 22, 20, 0.92);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+  z-index: 25;
+}
+
+.interact-prompt.visible {
+  opacity: 1;
+}
+
+.toast-bar {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #141b18;
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+  z-index: 60;
+}
+
+.toast-bar.visible {
+  opacity: 1;
+}
+
+/* Smartphone UI */
+.phone-backdrop,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 11, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 360px;
+  height: min(640px, 88vh);
+  background: var(--glass-solid);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 18px 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.phone-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.phone-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  user-select: text;
+}
+
+.phone-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+  background: var(--glass-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.phone-summary small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.phone-summary strong {
+  font-size: 13px;
+}
+
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.phone-app-tile {
+  background: var(--glass-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.phone-app-tile:hover {
+  border-color: var(--accent);
+}
+
+.tile-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(76, 154, 122, 0.18);
+  color: #7ccca9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.p-card {
+  background: var(--glass-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.p-label {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #7ccca9;
+  margin-bottom: 5px;
+}
+
+.p-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Modals */
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 84vh;
+  background: var(--glass-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.modal-content {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 14px;
+  user-select: text;
+}
+
+.m-stat {
+  background: var(--glass-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.m-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.m-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.m-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.m-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.m-input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--glass-card);
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-mini {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--glass-card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary,
+.btn-mini.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1410;
+}
+
+.btn-mini {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.touch-controls {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .hud-controls-hint {
+    display: none;
+  }
+  .touch-controls {
+    display: flex;
+    position: fixed;
+    bottom: 56px;
+    left: 16px;
+    right: 16px;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 22;
+  }
+  .touch-controls > * {
+    pointer-events: auto;
+  }
+  .touch-pad {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+  }
+}

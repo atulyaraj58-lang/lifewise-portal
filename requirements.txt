@@ -1,0 +1,2 @@
+# LIFEWISE Unified Portal uses Python 3.9+ Standard Library + built-in SQLite3.
+# No third-party pip packages are required.

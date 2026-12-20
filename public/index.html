@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFEWISE — Learn Real Life & Play LIFE: The Real World</title>
+  <meta name="description" content="Official portal for LIFEWISE INDIA (India-focused life education app) and LIFE — THE REAL WORLD (3D open-world life simulation game). Install free on Android, iPhone, Windows, and Mac." />
+  <meta name="keywords" content="LIFEWISE INDIA, LIFE The Real World, Indian life education app, Indian finance CIBIL guide, 3D life simulation game" />
+  <meta property="og:title" content="LIFEWISE — App & 3D Life Simulation Portal" />
+  <meta property="og:description" content="Everything you should know about life, plus a 3D Indian city simulation where you practice before living it." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1f4e3d" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/portal.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LIFEWISE INDIA & LIFE — THE REAL WORLD",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, Android, iOS, macOS, Windows",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("lifewise_theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">LW</span>
+        <span>LIFEWISE</span>
+      </a>
+      <nav class="nav-links" aria-label="Portal navigation">
+        <a href="#products">App & Game</a>
+        <a href="#install">Install on Device</a>
+        <a href="#pricing">Membership</a>
+        <a href="#account" id="nav-account-link">Account</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="portal-theme-btn" type="button" aria-label="Toggle dark mode">Theme</button>
+        <button class="btn btn-sm btn-primary" id="portal-auth-btn" type="button">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div class="eyebrow">Official Platform · App + 3D Game</div>
+      <h1 class="hero-title">Everything you should know about life — learn it, then play it.</h1>
+      <p class="hero-sub">
+        Install <strong>LIFEWISE INDIA</strong> (your practical Indian adulting & financial library) and <strong>LIFE — THE REAL WORLD</strong> (our 3D open-world life simulation game) directly from one place onto Android, iPhone, Windows, or Mac.
+      </p>
+      <div class="hero-ctas">
+        <a href="/app/" class="btn btn-primary">Open LIFEWISE INDIA App</a>
+        <a href="/game/" class="btn btn-dark">Play LIFE: The Real World (3D)</a>
+        <a href="#install" class="btn">Install on Phone / PC</a>
+      </div>
+      <div class="trust-row" id="portal-stats-row">
+        <span class="pill">17 Life Pillars</span>
+        <span class="pill">50+ Verified Modules</span>
+        <span class="pill">Playable 3D City</span>
+        <span class="pill">Works on Android, iOS & PC</span>
+      </div>
+    </section>
+
+    <!-- Flagship App + Game Showcase -->
+    <section id="products" class="container section">
+      <div class="section-head">
+        <h2>Two Connected Experiences, One Account</h2>
+        <p>Sign in once here—your membership and progress sync cleanly across both the education app and the 3D game.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card product-card">
+          <div class="card-top">
+            <span class="badge badge-green">STEP 1 · WEB APP & PWA</span>
+            <h3>LIFEWISE INDIA</h3>
+            <p>Everything you should know about life, but nobody taught you. Real Indian Rupee examples, banking, ITR, CIBIL, government procedures (<code>.gov.in</code>), college survival, careers, renting, mental health, and AI Life Mentor.</p>
+          </div>
+          <ul class="feat-list">
+            <li>17 Structured Pillars + 12 "What Should I Do?" Playbooks</li>
+            <li>Interactive Knowledge Checks & Personal Life Dashboard</li>
+            <li>Verified Official Indian Sources & Offline PWA Support</li>
+          </ul>
+          <div class="card-actions">
+            <a href="/app/" class="btn btn-primary">Launch App</a>
+            <button class="btn install-guide-trigger" data-target="app" type="button">Install App</button>
+          </div>
+        </article>
+
+        <article class="card product-card">
+          <div class="card-top">
+            <span class="badge badge-navy">STEP 2 · 3D OPEN-WORLD GAME</span>
+            <h3>LIFE — THE REAL WORLD</h3>
+            <p>Play life before living it. Explore the 3D Indian city of Naya Nagar, use ATMs & banks, earn salaries, manage CIBIL & investments, rent flats, run a business, and board terminals—built in WebGL 2 PBR 3D.</p>
+          </div>
+          <ul class="feat-list">
+            <li>Third-person 3D city with 10 enterable building interiors</li>
+            <li>14-App Smartphone, NPC routines, Day/Night & Monsoon rain</li>
+            <li>Persistent SQLite Cloud Save Slots synced to your account</li>
+          </ul>
+          <div class="card-actions">
+            <a href="/game/" class="btn btn-dark">Play 3D Game</a>
+            <button class="btn install-guide-trigger" data-target="game" type="button">Install Game</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Device Install Wizard -->
+    <section id="install" class="container section">
+      <div class="section-head">
+        <h2>Install on Any Device (₹0 Cost)</h2>
+        <p>Both the App and 3D Game install directly onto your home screen or desktop without Play Store or App Store fees.</p>
+      </div>
+
+      <div class="device-tabs" id="device-tabs">
+        <button class="chip active" data-device="android" type="button">Android Phone</button>
+        <button class="chip" data-device="ios" type="button">iPhone / iPad</button>
+        <button class="chip" data-device="desktop" type="button">Windows / Mac PC</button>
+      </div>
+
+      <div class="card" id="device-install-panel"></div>
+      <div id="external-downloads-box" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- Memberships / Subscriptions -->
+    <section id="pricing" class="container section">
+      <div class="section-head">
+        <div class="flex-between">
+          <div>
+            <h2>Membership & Subscriptions</h2>
+            <p>Start free forever. Upgrade to LIFEWISE Pro to support development, unlock Priority AI Mentor, and sync cloud game saves.</p>
+          </div>
+          <span class="badge" id="gateway-mode-badge">Checking payment mode...</span>
+        </div>
+      </div>
+      <div class="grid-3" id="plans-grid"></div>
+    </section>
+
+    <!-- Unified Account, Billing & Owner Dashboard -->
+    <section id="account" class="container section">
+      <div id="account-panel"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container flex-between">
+      <div>
+        <strong>LIFEWISE</strong> · LIFEWISE INDIA & LIFE — THE REAL WORLD<br />
+        <small>Educational awareness platform. Verified sources & transparent privacy.</small>
+      </div>
+      <div class="flex-gap">
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/robots.txt">Robots.txt</a>
+        <a href="/app/">Open App</a>
+        <a href="/game/">Play Game</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="portal-modal-root"></div>
+  <div id="portal-toast" class="toast" hidden></div>
+
+  <script type="module" src="/js/portal.js"></script>
+</body>
+</html>

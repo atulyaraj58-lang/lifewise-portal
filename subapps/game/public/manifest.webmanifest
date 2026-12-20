@@ -1,0 +1,15 @@
+{
+  "name": "LIFE — THE REAL WORLD",
+  "short_name": "LIFE Game",
+  "description": "Play life before living it. 3D Indian open-world life simulation game.",
+  "start_url": "/game/",
+  "scope": "/game/",
+  "display": "standalone",
+  "background_color": "#121517",
+  "theme_color": "#172026",
+  "orientation": "landscape",
+  "icons": [
+    { "src": "/game/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/game/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
