@@ -86,8 +86,9 @@ class PortalIntegrationTests(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertIn("/app/", sitemap)
         self.assertIn("/game/", sitemap)
+        self.assertIn("/arcade/", sitemap)
 
-        # Verify /app/ mount & /game/ mount assets and APIs
+        # Verify /app/, /game/, and /arcade/ mount assets and APIs
         st, app_ov = c.req("GET", "/app/api/public/overview")
         self.assertEqual(st, 200)
         self.assertEqual(app_ov["stats"]["pillars"], 17)
@@ -103,6 +104,14 @@ class PortalIntegrationTests(unittest.TestCase):
         st, game_manifest = c.req("GET", "/game/manifest.webmanifest")
         self.assertEqual(st, 200)
         self.assertIn('"/game/"', game_manifest)
+
+        st, arcade_dir = c.req("GET", "/arcade/api/servers")
+        self.assertEqual(st, 200)
+        self.assertTrue(len(arcade_dir["cities"]) >= 2)
+
+        st, arcade_html = c.req("GET", "/arcade/")
+        self.assertEqual(st, 200)
+        self.assertIn("BlockCity 3D", arcade_html)
 
     def test_02_unified_auth_subscription_and_cross_app_sync(self):
         user = PortalClient(self.base_url)

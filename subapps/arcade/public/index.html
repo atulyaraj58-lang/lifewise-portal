@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <title>BlockCity 3D Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="worldLabelsLayer"></div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hidden">
+    <div id="topBar">
+      <div class="hud-pill" id="roomPill">
+        <span id="roomTitle">Central Block Plaza #1</span>
+        <span class="badge" id="pingBadge">-- ms</span>
+      </div>
+      <div class="hud-banner" id="bannerText">Walk to any glowing portal!</div>
+      <div class="hud-actions">
+        <span class="hud-pill coins-pill" id="coinsBadge">🪙 20</span>
+        <button class="hud-btn" id="btnServers" title="Switch City or Game Server">Servers</button>
+        <button class="hud-btn" id="btnCam" title="Toggle 1st / 3rd Person">3rd</button>
+        <button class="hud-btn" id="btnChatToggle" title="Chat">Chat</button>
+        <button class="hud-btn" id="btnMute" title="Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Color Drop Target / Bomb Fuse Pill -->
+    <div id="modeAlert" class="hidden"></div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">+</div>
+
+    <!-- Proximity Portal / Shop / Start Action Prompt -->
+    <div id="promptBar" class="hidden">
+      <div id="promptInfo">
+        <strong id="promptTitle">Block Spleef</strong>
+        <span id="promptSub">Break blocks beneath friends</span>
+      </div>
+      <button id="btnPromptAction" class="primary-btn">Enter Game</button>
+    </div>
+
+    <!-- Waiting Start Button inside Mini-games -->
+    <button id="btnStartRound" class="primary-btn floating-start hidden">Start Round Now</button>
+
+    <!-- Return to City shortcut when inside a Mini-game -->
+    <button id="btnBackCity" class="hud-btn floating-back hidden">← Back to City</button>
+
+    <!-- Chat Feed & Input -->
+    <div id="chatLog"></div>
+    <form id="chatForm" class="hidden">
+      <input id="chatInput" type="text" maxlength="100" placeholder="Say hi to friends..." autocomplete="off" />
+      <button type="submit" class="primary-btn">Send</button>
+    </form>
+
+    <!-- Sandbox Block Hotbar -->
+    <div id="hotbar" class="hidden"></div>
+
+    <!-- Mobile Dual-Thumb Controls -->
+    <div id="touchControls">
+      <div id="joyBase">
+        <div id="joyStick"></div>
+      </div>
+      <div id="lookPad"></div>
+      <div id="rightButtons">
+        <button id="btnActionPrimary" class="touch-act primary">ACT</button>
+        <button id="btnActionPlace" class="touch-act alt hidden">PLACE</button>
+        <button id="btnJump" class="touch-act jump">JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Title / Lobby Server Browser Overlay -->
+  <div id="lobbyModal" class="modal-backdrop">
+    <div class="modal-card lobby-card">
+      <div class="lobby-header">
+        <div>
+          <h1>BlockCity 3D</h1>
+          <p class="muted">Voxel Hub City &amp; Multiplayer Mini-Games · $0 Self-Hosted</p>
+        </div>
+        <a id="apkDownloadLink" class="apk-pill hidden" href="/download" target="_blank">Get Android APK</a>
+      </div>
+
+      <div id="updateBanner" class="update-banner hidden">
+        <span>A newer APK version is available on the server!</span>
+        <a id="updateLink" href="#" target="_blank">Download Update</a>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          <span>Your Name</span>
+          <input id="inputName" type="text" maxlength="16" placeholder="Player name" />
+        </label>
+        <div id="serverUrlWrap">
+          <label>
+            <span>Server Web Address (for APK / Remote)</span>
+            <div class="row">
+              <input id="inputServerUrl" type="url" placeholder="https://yourwebsite.com or http://192.168.1.5:8090" />
+              <button id="btnRefreshServers" class="hud-btn" type="button">Refresh</button>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="skin-row">
+        <span>Avatar Color:</span>
+        <div id="skinPalette"></div>
+      </div>
+
+      <div class="lobby-actions">
+        <button id="btnQuickJoin" class="primary-btn big-btn" type="button">Enter BlockCity Now</button>
+      </div>
+
+      <div class="servers-section">
+        <div class="section-title">
+          <strong>Live City &amp; Game Servers</strong>
+          <span id="serverStatusText" class="muted">Checking servers...</span>
+        </div>
+        <div id="serverList" class="server-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Game Server Switcher Modal -->
+  <div id="serversModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="section-title">
+        <h2>Available City &amp; Game Servers</h2>
+        <button id="btnCloseServers" class="hud-btn" type="button">Close</button>
+      </div>
+      <div id="inGameServerList" class="server-list"></div>
+    </div>
+  </div>
+
+  <!-- Voxel Hat Shop Modal -->
+  <div id="hatModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="section-title">
+        <h2>Voxel Hat Shop <span id="shopCoins" class="badge">🪙 20</span></h2>
+        <button id="btnCloseHats" class="hud-btn" type="button">Close</button>
+      </div>
+      <p class="muted">Earn coins by winning or playing mini-games in the city!</p>
+      <div id="hatList" class="server-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

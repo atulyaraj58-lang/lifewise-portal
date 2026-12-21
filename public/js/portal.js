@@ -86,7 +86,9 @@ function renderDevicePanel() {
       <h3 style="margin:0;font-size:17px;">${esc(g.title)}</h3>
       <div class="flex-gap">
         <a href="/app/" class="btn btn-sm btn-primary">Open App to Install</a>
-        <a href="/game/" class="btn btn-sm btn-dark">Open Game to Install</a>
+        <a href="/game/" class="btn btn-sm btn-dark">Open LIFE 3D</a>
+        <a href="/arcade/" class="btn btn-sm btn-primary">BlockCity Multiplayer</a>
+        <a href="/arcade/download" class="btn btn-sm">BlockCity APK</a>
       </div>
     </div>
     <ol style="margin:0 0 12px;padding-left:20px;font-size:14.5px;">

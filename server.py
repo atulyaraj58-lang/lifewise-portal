@@ -26,6 +26,8 @@ APP_DIR = PORTAL_DIR / "subapps" / "app"
 APP_PUBLIC = APP_DIR / "public"
 GAME_DIR = PORTAL_DIR / "subapps" / "game"
 GAME_PUBLIC = GAME_DIR / "public"
+ARCADE_DIR = PORTAL_DIR / "subapps" / "arcade"
+ARCADE_PUBLIC = ARCADE_DIR / "public"
 
 DEFAULT_DB = str(DATA_DIR / "portal.db")
 os.environ.setdefault("LIFEWISE_DB_PATH", DEFAULT_DB)
@@ -49,6 +51,12 @@ LifewiseHandler = _app_srv_mod.LifewiseHandler
 _game_db_spec = importlib.util.spec_from_file_location("lifewise_game_db", str(GAME_DIR / "backend" / "db.py"))
 game_db = importlib.util.module_from_spec(_game_db_spec)
 _game_db_spec.loader.exec_module(game_db)
+
+# Load subapps/arcade/server/ws_hub.py for BlockCity 3D Multiplayer Arcade
+_arcade_hub_spec = importlib.util.spec_from_file_location("lifewise_arcade_hub", str(ARCADE_DIR / "server" / "ws_hub.py"))
+arcade_hub_mod = importlib.util.module_from_spec(_arcade_hub_spec)
+_arcade_hub_spec.loader.exec_module(arcade_hub_mod)
+ARCADE_HUB = arcade_hub_mod.ArcadeHub()
 
 from portal_backend.db import (  # noqa: E402
     PLANS,
@@ -103,6 +111,60 @@ class PortalHandler(LifewiseHandler):
         if path == "/game":
             self._redirect("/game/")
             return
+        if path == "/arcade":
+            self._redirect("/arcade/")
+            return
+
+        if path == "/arcade/ws" and self.headers.get("Upgrade", "").lower() == "websocket":
+            ws_key = self.headers.get("Sec-WebSocket-Key", "").strip()
+            if not ws_key:
+                self._send_json(400, {"error": "Missing Sec-WebSocket-Key"})
+                return
+            accept = ARCADE_HUB.compute_accept_key(ws_key)
+            handshake = (
+                "HTTP/1.1 101 Switching Protocols\r\n"
+                "Upgrade: websocket\r\n"
+                "Connection: Upgrade\r\n"
+                f"Sec-WebSocket-Accept: {accept}\r\n"
+                "\r\n"
+            ).encode("ascii")
+            self.wfile.write(handshake)
+            self.wfile.flush()
+            self.close_connection = True
+            ARCADE_HUB.serve_ws(self.rfile, self.connection)
+            return
+
+        if path == "/arcade/api/servers":
+            self._send_arcade_json(200, ARCADE_HUB.get_directory())
+            return
+        if path == "/arcade/api/app-version":
+            self._send_arcade_json(200, ARCADE_HUB.get_version_info())
+            return
+        if path == "/arcade/download":
+            self._send_arcade_bytes(
+                200,
+                ARCADE_HUB.render_download_html().encode("utf-8"),
+                "text/html; charset=utf-8",
+            )
+            return
+        if path == "/arcade/download/blockcity.apk":
+            apk_path = arcade_hub_mod.APK_PATH
+            if apk_path.is_file():
+                self._send_arcade_bytes(
+                    200,
+                    apk_path.read_bytes(),
+                    "application/vnd.android.package-archive",
+                    [("Content-Disposition", 'attachment; filename="blockcity-arcade.apk"')],
+                )
+            else:
+                self._send_arcade_json(
+                    404,
+                    {
+                        "error": "APK not compiled yet",
+                        "hint": "Build with blockcity-arcade/scripts/build_apk.sh and place at subapps/arcade/downloads/blockcity.apk",
+                    },
+                )
+            return
 
         if path == "/robots.txt":
             self._serve_robots()
@@ -131,8 +193,42 @@ class PortalHandler(LifewiseHandler):
         if path.startswith("/game/"):
             self._serve_dir(GAME_PUBLIC, path[6:], spa_fallback=True)
             return
+        if path.startswith("/arcade/"):
+            self._serve_dir(ARCADE_PUBLIC, path[8:], spa_fallback=True)
+            return
 
         self._serve_dir(PORTAL_PUBLIC, path.lstrip("/"), spa_fallback=True)
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _send_arcade_json(self, status: int, payload: Any) -> None:
+        body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        self._send_arcade_bytes(status, body, "application/json; charset=utf-8")
+
+    def _send_arcade_bytes(
+        self,
+        status: int,
+        body: bytes,
+        ctype: str,
+        extra_headers: Any = None,
+    ) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Cache-Control", "no-cache")
+        if extra_headers:
+            for k, v in extra_headers:
+                self.send_header(k, v)
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
@@ -246,7 +342,7 @@ class PortalHandler(LifewiseHandler):
     def _serve_sitemap(self) -> None:
         with db_session() as conn:
             base = get_portal_settings(conn).get("site_base_url", "http://127.0.0.1:8000").rstrip("/")
-        urls = [f"{base}/", f"{base}/app/", f"{base}/game/"]
+        urls = [f"{base}/", f"{base}/app/", f"{base}/game/", f"{base}/arcade/"]
         items = "".join(f"<url><loc>{u}</loc><changefreq>weekly</changefreq></url>" for u in urls)
         xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>'.encode("utf-8")
         self.send_response(200)
@@ -534,6 +630,7 @@ class PortalHandler(LifewiseHandler):
 
 def create_server(host: str = HOST, port: int = PORT) -> ThreadingHTTPServer:
     init_portal_db()
+    ARCADE_HUB.start()
     return ThreadingHTTPServer((host, port), PortalHandler)
 
 
@@ -543,11 +640,13 @@ def main() -> None:
     print(f"  -> Portal Website: http://{HOST}:{PORT}/", flush=True)
     print(f"  -> LIFEWISE INDIA App: http://{HOST}:{PORT}/app/", flush=True)
     print(f"  -> LIFE — THE REAL WORLD Game: http://{HOST}:{PORT}/game/", flush=True)
+    print(f"  -> BlockCity 3D Multiplayer Arcade: http://{HOST}:{PORT}/arcade/", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         print("\nShutting down LIFEWISE Unified Portal...")
     finally:
+        ARCADE_HUB.stop()
         srv.server_close()
 
 
